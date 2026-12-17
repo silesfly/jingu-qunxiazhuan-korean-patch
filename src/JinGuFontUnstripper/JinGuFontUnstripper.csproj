@@ -6,11 +6,13 @@
     <RootNamespace>JinGuFontUnstripper</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\JinGu\JinGu</GameDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(GameDir)\BepInEx\core</BepInExCoreDir>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Mono.Cecil">
-      <HintPath>/home/jiyoung/.cache/tmp/patch-rea/refs/bepinex5/Mono.Cecil.dll</HintPath>
+      <HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
