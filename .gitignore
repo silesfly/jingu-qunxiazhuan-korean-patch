@@ -1,0 +1,6 @@
+*.zip
+*.dll
+*.ttf
+*.tsv
+bin/
+obj/
