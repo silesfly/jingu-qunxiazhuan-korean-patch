@@ -15,7 +15,7 @@ using UnityEngine.UI;
 
 namespace JinGuKoreanPatch
 {
-    [BepInPlugin("com.hyupwiki.jingu.koreanpatch", "JinGu Korean Patch (금고군협전 한국어 패치)", "1.0.0")]
+    [BepInPlugin("com.hyupwiki.jingu.koreanpatch", "JinGu Korean Patch (금고군협전 한국어 패치)", "1.0.2")]
     public sealed class JinGuKoreanPatchPlugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -66,7 +66,7 @@ namespace JinGuKoreanPatch
 
             StartCoroutine(DelayedInitialSweep());
             Log.LogInfo(
-                $"JinGu Korean Patch v1.0.0 ready | IdMap={IdMap.Count}, ExactMap={ExactMap.Count}, " +
+                $"JinGu Korean Patch v1.0.2 ready | IdMap={IdMap.Count}, ExactMap={ExactMap.Count}, " +
                 $"SansFont={(KoreanSansFont != null ? "OK" : "NULL")}, SerifFont={(KoreanSerifFont != null ? "OK" : "NULL")}, " +
                 $"TmpFont={(KoreanSansTmp != null ? "OK" : "NULL")}");
         }

@@ -4,3 +4,4 @@
 *.tsv
 bin/
 obj/
+!BepInEx/plugins/JinGuKoreanPatch/data/translations_*.tsv

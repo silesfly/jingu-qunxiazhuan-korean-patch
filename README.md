@@ -1,4 +1,4 @@
-# 금고군협전 (今古群侠传 / Psychic Kung Fu Master) 한국어 패치 v1.0.1
+# 금고군협전 (今古群侠传 / Psychic Kung Fu Master) 한국어 패치 v1.0.2
 
 Steam 정식판 **《금고군협전 (AppID 3313720, Version 1.12 / Build 23953856)》**용 무수정 BepInEx 5 한국어 패치입니다.
 원본 게임의 실행·스크립트·에셋 파일을 일절 덮어쓰지 않고 메모리 후킹 방식으로 동작합니다.
@@ -11,7 +11,7 @@ Steam 정식판 **《금고군협전 (AppID 3313720, Version 1.12 / Build 239538
 
 ## 설치 방법
 1. 기존에 타 비공식 패치로 원본 게임 파일을 덮어쓴 적이 있다면 Steam에서 **게임 파일 무결성 검사**를 먼저 실행해 원본을 복원하세요.
-2. `JinGuKoreanPatch_v1.0.1.zip` 압축을 풉니다.
+2. `JinGuKoreanPatch_v1.0.2.zip` 압축을 풉니다.
 3. `install.cmd`를 실행하거나, 압축 안의 파일들을 `JinGu.exe`가 있는 폴더(`Steam\steamapps\common\JinGu\JinGu\`)에 그대로 복사합니다.
 4. Steam에서 게임을 실행합니다.
 
