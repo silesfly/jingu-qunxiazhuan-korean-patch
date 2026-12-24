@@ -15,7 +15,7 @@ using UnityEngine.UI;
 
 namespace JinGuKoreanPatch
 {
-    [BepInPlugin("com.hyupwiki.jingu.koreanpatch", "JinGu Korean Patch (금고군협전 한국어 패치)", "1.0.2")]
+    [BepInPlugin("com.hyupwiki.jingu.koreanpatch", "JinGu Korean Patch (금고군협전 한국어 패치)", "1.0.3")]
     public sealed class JinGuKoreanPatchPlugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -50,23 +50,14 @@ namespace JinGuKoreanPatch
             SceneManager.sceneLoaded += OnSceneLoaded;
 
             _harmony = new Harmony("com.hyupwiki.jingu.koreanpatch");
-            foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
-            {
-                if (type.GetCustomAttribute<HarmonyPatch>() == null)
-                    continue;
-                try
-                {
-                    _harmony.CreateClassProcessor(type).Patch();
-                }
-                catch (Exception ex)
-                {
-                    Log.LogWarning($"Harmony patch skipped for {type.Name}: {ex.Message}");
-                }
-            }
+            int skipped = HarmonyBootstrap.Register(_harmony, Assembly.GetExecutingAssembly(),
+                message => Log.LogWarning(message));
+            if (skipped > 0)
+                Log.LogWarning($"{skipped} Harmony patch class(es) skipped; the rest are registered.");
 
             StartCoroutine(DelayedInitialSweep());
             Log.LogInfo(
-                $"JinGu Korean Patch v1.0.2 ready | IdMap={IdMap.Count}, ExactMap={ExactMap.Count}, " +
+                $"JinGu Korean Patch v1.0.3 ready | IdMap={IdMap.Count}, ExactMap={ExactMap.Count}, " +
                 $"SansFont={(KoreanSansFont != null ? "OK" : "NULL")}, SerifFont={(KoreanSerifFont != null ? "OK" : "NULL")}, " +
                 $"TmpFont={(KoreanSansTmp != null ? "OK" : "NULL")}");
         }
@@ -514,6 +505,33 @@ namespace JinGuKoreanPatch
             {
                 value = ko;
             }
+        }
+    }
+
+    // Registers every [HarmonyPatch] class of the given assembly.
+    // The Harmony attribute lookup must stay inside the per-class try: when the game no longer has
+    // the type that a patch class points at, resolving that attribute throws for that one class
+    // instead of aborting the whole registration loop (which would drop every hook).
+    internal static class HarmonyBootstrap
+    {
+        internal static int Register(Harmony harmony, Assembly patchAssembly, Action<string> warn)
+        {
+            int skipped = 0;
+            foreach (var type in patchAssembly.GetTypes())
+            {
+                try
+                {
+                    if (type.GetCustomAttribute<HarmonyPatch>() == null)
+                        continue;
+                    harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception ex)
+                {
+                    skipped++;
+                    warn?.Invoke($"Harmony patch skipped for {type.Name}: {ex.GetType().Name}: {ex.Message}");
+                }
+            }
+            return skipped;
         }
     }
 }
